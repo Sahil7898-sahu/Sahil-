@@ -246,6 +246,60 @@ function MediaShowcase({ eyebrow, title, text, items, id, variant = "standard" }
   );
 }
 
+function ResumeModal({ isOpen, onClose }) {
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="resume-modal-overlay"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+        >
+          <motion.div
+            className="resume-modal-content"
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="resume-modal-header">
+              <h2>My Resume</h2>
+              <button
+                className="icon-button"
+                type="button"
+                aria-label="Close resume"
+                onClick={onClose}
+              >
+                <X size={24} />
+              </button>
+            </div>
+            <div className="resume-modal-body">
+              <iframe
+                src="/Sahil Sahu Resume POD AI.pdf"
+                title="Sahil Sahu Resume"
+                className="resume-iframe"
+              />
+            </div>
+            <div className="resume-modal-footer">
+              <a
+                href="/Sahil Sahu Resume POD AI.pdf"
+                download="Sahil Sahu Resume.pdf"
+                className="button primary"
+              >
+                <Download size={18} />
+                Download Resume
+              </a>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 function DashboardPage({
   eyebrow,
   title,
@@ -532,6 +586,7 @@ function DashboardPage({
 
 function App() {
   const [page, setPage] = useState(getPageFromHash);
+  const [showResume, setShowResume] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 28, restDelta: 0.001 });
@@ -590,10 +645,14 @@ function App() {
                   <MousePointer2 size={18} />
                   View Projects
                 </a>
-                <a className="button ghost" href="/dist/Sahil Sahu Resume POD AI.pdf">
+                <button
+                  className="button ghost"
+                  type="button"
+                  onClick={() => setShowResume(true)}
+                >
                   <Download size={18} />
                   Resume
-                </a>
+                </button>
               </motion.div>
             </motion.div>
 
@@ -863,6 +922,8 @@ I aim to create innovative, responsive, and impactful projects that combine crea
         </section>
 
       </main>
+
+      <ResumeModal isOpen={showResume} onClose={() => setShowResume(false)} />
 
       <footer className="site-footer">
         <p>Engineered with creativity and driven by technology.</p>
