@@ -278,14 +278,14 @@ function ResumeModal({ isOpen, onClose }) {
             </div>
             <div className="resume-modal-body">
               <iframe
-                src="/Sahil Sahu Resume POD AI.pdf"
+                src="/Sahil Sahu - ResumeATS2.pdf"
                 title="Sahil Sahu Resume"
                 className="resume-iframe"
               />
             </div>
             <div className="resume-modal-footer">
               <a
-                href="/Sahil Sahu Resume POD AI.pdf"
+                href="/Sahil Sahu - ResumeATS2.pdf"
                 download="Sahil Sahu Resume.pdf"
                 className="button primary"
               >
